@@ -1,0 +1,25 @@
+# Project development instructions
+
+- Follow the phase gates in [PROJECT_PLAN.md](PROJECT_PLAN.md). Complete only the phase the project owner has approved.
+- Use Python 3.11.9 as the local Windows baseline. Run commands through the project’s virtual environment and document reproducible PowerShell steps.
+- Keep ingestion, retrieval, RAG, and evaluation independent of FastAPI and Streamlit. Route UI requests through the API once both exist.
+- Keep the Streamlit workspace in `research_assistant/ui`. Use its HTTP client for feature requests. Keep provider credentials and index access on the backend. Store UI results in Session State and send mutations only on explicit user actions. Test UI behavior with mocked HTTP and run upload and deletion smoke tests against an isolated index.
+- Preserve API citation labels, report completeness, and missing values in rendered results and exports. Use saved benchmark data for charts, including unsuccessful provider tasks and the scope of timing comparisons.
+- Bind the Phase 8 API to loopback with one worker. Reuse Chroma as the document catalog, keep model overrides request-local, and keep benchmark result endpoints read-only.
+- Use LangChain as the primary framework for retrieval and generation. Keep the PyMuPDF extractor and fixed-window chunker as the baseline, and adapt chunks into LangChain Documents at the retrieval boundary. Run RecursiveCharacterTextSplitter on one page at a time for comparison.
+- Use HuggingFaceEmbeddings from langchain-huggingface with the recorded all-MiniLM-L6-v2 revision. Use langchain-chroma for persistent collections and invoke the LangChain retriever via `as_retriever()` and `invoke()`. Keep model revisions and chunking settings in separate collections.
+- In Phase 4, compose ChatPromptTemplate, ChatGroq from langchain-groq, and output parsing with LangChain Expression Language (LCEL). Use current partner packages and Runnable APIs. Prefer built-in components, plain functions, and descriptive names.
+- Validate generated source labels against the passages included in the prompt. Keep citation resolution distinct from factual verification. Use mocked model responses in automated tests and use the bundled sample for live demos.
+- Resolve chat providers with the shared initializer and load only the selected adapter and credential. Read keys from the ignored local .env file or the process environment. Keep Groq as the default, preserve GROQ_MODEL, and sanitize provider errors. Use the same provider and model for structured output fallback.
+- Build BM25 from the current Chroma documents using the same document filter as semantic retrieval. Fuse ranks by stable chunk ID and preserve the original Documents through reranking. Load the CPU cross-encoder lazily. Label score types and timing boundaries in demos, and reserve accuracy claims for evaluation.
+- Retrieve paper-report evidence by section and document ID, with equal evidence budgets for selected papers. Validate report schemas and paper-specific citation ownership. Use null for unsupported cells and keep numerical measurements in their own paper's cells.
+- Label reported comparisons and inferences in synthesis. Preserve study conditions and limitations, and treat citation and shape validation as separate from factual review. Confirm the actual account tier before live demo requests that must be free.
+- Keep benchmark annotations anchored to fixture IDs, pages, and independently chosen evidence. Report unanswerable cases separately from retrieval recall, preserve raw unsuccessful runs, and separate deterministic checks from manual judgments.
+- Keep real-paper diagnostics opt-in and under ignored `data/`. Report exact model response formatting only from public fixtures and keep ordinary logs free of prompt contents. Allow at most one QA citation correction using the same evidence and validate normalized labels against that evidence.
+- Keep block-based scholarly indexing opt-in and isolated in its own collection. Verify document scope in every retrieval mode and keep the original collection available for rollback.
+- Preserve document ID, page number, and chunk ID from ingestion through retrieval and citation. Use one-based PDF page numbers in user-facing output.
+- Treat uploaded PDFs and extracted text as untrusted input. Apply upload limits and validate files at the ingestion boundary. Keep document text separate from instructions sent to the generation model.
+- Add dependencies when their features need them. Record compatible versions in requirements.txt and verify installation on the supported Python version.
+- Keep credentials, private PDFs, model caches, and generated indexes out of Git. Use synthetic or redistributable fixtures for tests.
+- Verify a phase through its normal entry point. Add focused tests for newly introduced behavior such as page metadata, duplicate ingestion, retrieval ordering, or citation validation.
+- Update README.md when setup or usage changes. Record phase status and verification results before asking for approval to continue.

@@ -1,0 +1,384 @@
+{
+  "name": "Transformer and BERT arXiv evidence",
+  "documents": {
+    "transformer": {
+      "file": "data/phase91/Attention Is All You Need.pdf",
+      "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697"
+    },
+    "bert": {
+      "file": "data/phase91/BERT Pre-training of Deep Bidirectional Transformers for Language Understanding.pdf",
+      "document_id": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e"
+    }
+  },
+  "questions": [
+    {
+      "id": "contribution",
+      "category": "factual",
+      "question": "What is the main contribution of the paper Attention Is All You Need?",
+      "expected_answer": "An architecture based on attention without recurrence or convolutions.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 1,
+          "quote": "based solely on attention mechanisms"
+        }
+      ]
+    },
+    {
+      "id": "bleu",
+      "category": "numerical",
+      "question": "What BLEU score did the Transformer achieve on the WMT 2014 English-to-German translation task?",
+      "expected_answer": "28.4 BLEU",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 8,
+          "quote": "BLEU score of 28.4"
+        }
+      ]
+    },
+    {
+      "id": "layers",
+      "category": "architecture",
+      "question": "How many identical layers are used in the Transformer encoder?",
+      "expected_answer": "6 layers",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 3,
+          "quote": "N = 6 identical layers"
+        }
+      ]
+    },
+    {
+      "id": "bitcoin",
+      "category": "unanswerable",
+      "question": "What accuracy did the Transformer achieve when predicting Bitcoin prices in 2025?",
+      "expected_answer": "Unreported",
+      "answerable": false,
+      "evidence": []
+    },
+    {
+      "id": "t04",
+      "category": "paraphrased",
+      "question": "How does the Transformer represent token order without a recurrent network?",
+      "expected_answer": "Positional encodings",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 6,
+          "quote": "positional encodings"
+        }
+      ]
+    },
+    {
+      "id": "t05",
+      "category": "architecture",
+      "question": "What two sublayers are described in the Transformer encoder?",
+      "expected_answer": "Multi-head self-attention and a position-wise feed-forward network",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 3,
+          "quote": "multi-head self-attention"
+        },
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 3,
+          "quote": "fully connected feed-forward network"
+        }
+      ]
+    },
+    {
+      "id": "t06",
+      "category": "numerical",
+      "question": "What label smoothing value was used to train the original Transformer?",
+      "expected_answer": "0.1",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 8,
+          "quote": "label smoothing of value"
+        }
+      ]
+    },
+    {
+      "id": "t07",
+      "category": "factual",
+      "question": "Which optimizer was used to train the Transformer?",
+      "expected_answer": "Adam",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 7,
+          "quote": "We used the Adam optimizer"
+        }
+      ]
+    },
+    {
+      "id": "t08",
+      "category": "numerical",
+      "question": "What beam size did the Transformer use for machine translation decoding?",
+      "expected_answer": "4",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 8,
+          "quote": "beam size of 4"
+        }
+      ]
+    },
+    {
+      "id": "t09",
+      "category": "architecture",
+      "question": "How many identical layers make up the Transformer decoder?",
+      "expected_answer": "6 layers",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 3,
+          "quote": "The decoder is also composed"
+        }
+      ]
+    },
+    {
+      "id": "t10",
+      "category": "paraphrased",
+      "question": "Which mechanism lets the Transformer avoid recurrence and convolution?",
+      "expected_answer": "Attention",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 1,
+          "quote": "based solely on attention mechanisms"
+        }
+      ]
+    },
+    {
+      "id": "t11",
+      "category": "unanswerable",
+      "question": "Which medical imaging benchmark did the original Transformer use for brain tumor segmentation?",
+      "expected_answer": "Unreported",
+      "answerable": false,
+      "evidence": []
+    },
+    {
+      "id": "b01",
+      "category": "factual",
+      "question": "What pretraining problem asks BERT to recover hidden tokens?",
+      "expected_answer": "Masked language modeling",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "bert",
+          "document_id": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+          "page": 4,
+          "quote": "Task #1: Masked LM"
+        }
+      ]
+    },
+    {
+      "id": "b02",
+      "category": "factual",
+      "question": "What is BERT's sentence relationship pretraining task called?",
+      "expected_answer": "Next sentence prediction",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "bert",
+          "document_id": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+          "page": 4,
+          "quote": "Next Sentence Prediction (NSP)"
+        }
+      ]
+    },
+    {
+      "id": "b03",
+      "category": "numerical",
+      "question": "What percentage of WordPiece tokens are selected for masking in BERT pretraining?",
+      "expected_answer": "15 percent",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "bert",
+          "document_id": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+          "page": 4,
+          "quote": "mask 15% of all WordPiece"
+        }
+      ]
+    },
+    {
+      "id": "b04",
+      "category": "numerical",
+      "question": "How many parameters does BERT Large have?",
+      "expected_answer": "340M",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "bert",
+          "document_id": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+          "page": 3,
+          "quote": "Parameters=340M"
+        }
+      ]
+    },
+    {
+      "id": "b05",
+      "category": "numerical",
+      "question": "How many parameters does BERT Base have?",
+      "expected_answer": "110M",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "bert",
+          "document_id": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+          "page": 8,
+          "quote": "contains 110M parameters"
+        }
+      ]
+    },
+    {
+      "id": "b06",
+      "category": "paraphrased",
+      "question": "Which book collection provided text for pretraining BERT?",
+      "expected_answer": "BooksCorpus",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "bert",
+          "document_id": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+          "page": 5,
+          "quote": "use the BooksCorpus"
+        }
+      ]
+    },
+    {
+      "id": "b07",
+      "category": "architecture",
+      "question": "What type of token embedding vocabulary does BERT use?",
+      "expected_answer": "WordPiece",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "bert",
+          "document_id": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+          "page": 4,
+          "quote": "We use WordPiece embeddings"
+        }
+      ]
+    },
+    {
+      "id": "b08",
+      "category": "architecture",
+      "question": "How many self-attention heads does BERT Large have?",
+      "expected_answer": "16",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "bert",
+          "document_id": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+          "page": 3,
+          "quote": "A=16, Total Parameters=340M"
+        }
+      ]
+    },
+    {
+      "id": "b09",
+      "category": "unanswerable",
+      "question": "What test accuracy did the BERT paper report for identifying species from birdsong recordings?",
+      "expected_answer": "Unreported",
+      "answerable": false,
+      "evidence": []
+    },
+    {
+      "id": "x01",
+      "category": "multi-document",
+      "question": "How many layers are in the Transformer encoder and BERT Large, respectively?",
+      "expected_answer": "6 and 24",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 3,
+          "quote": "N = 6 identical layers"
+        },
+        {
+          "document": "bert",
+          "document_id": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+          "page": 3,
+          "quote": "L=24, H=1024"
+        }
+      ]
+    },
+    {
+      "id": "x02",
+      "category": "multi-document",
+      "question": "What training tasks distinguish the machine translation Transformer from BERT pretraining?",
+      "expected_answer": "Machine translation versus masked language modeling and next sentence prediction.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 1,
+          "quote": "machine translation tasks"
+        },
+        {
+          "document": "bert",
+          "document_id": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+          "page": 4,
+          "quote": "Task #1: Masked LM"
+        },
+        {
+          "document": "bert",
+          "document_id": "5692a5514787a8c6727b4ff3b726a3385798bc68e12138d1d4af83947e2acf6e",
+          "page": 4,
+          "quote": "Next Sentence Prediction (NSP)"
+        }
+      ]
+    },
+    {
+      "id": "x03",
+      "category": "multi-passage",
+      "question": "What beam size and label smoothing value did the Transformer translation system use?",
+      "expected_answer": "4 and 0.1",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 8,
+          "quote": "beam size of 4"
+        },
+        {
+          "document": "transformer",
+          "document_id": "bdfaa68d8984f0dc02beaca527b76f207d99b666d31d1da728ee0728182df697",
+          "page": 8,
+          "quote": "label smoothing of value"
+        }
+      ]
+    }
+  ]
+}

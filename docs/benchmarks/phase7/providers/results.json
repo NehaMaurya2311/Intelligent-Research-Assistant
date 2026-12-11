@@ -1,0 +1,236 @@
+{
+  "task": "providers",
+  "dataset": "Synthetic research fixture benchmark v1",
+  "dataset_sha256": "8eaa045253f816d83a1ca9830741f576c277b8ffad997bc2ed531d18fc95684b",
+  "fixture_ids": {
+    "loam": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+    "clay": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+    "sample": "e4458cd08f1a32113b1376fe7b8a6ec371bed9db1e6dfd85e665d5a46001d18c"
+  },
+  "question_count": 36,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "live": [
+    {
+      "id": "q14",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "retrieval": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "status": "returned",
+      "end_to_end_ms": 1311.8121000102703,
+      "generation_ms": 1254.4892000150867,
+      "checks": {
+        "status": "invalid_citations",
+        "correct_abstention": null,
+        "citation_labels_valid": false,
+        "cited_evidence_fraction": 0.0,
+        "exact_values_present": false
+      }
+    },
+    {
+      "id": "q30",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "retrieval": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "status": "returned",
+      "end_to_end_ms": 1310.836200004639,
+      "generation_ms": 1263.6821999913082,
+      "checks": {
+        "status": "invalid_citations",
+        "correct_abstention": null,
+        "citation_labels_valid": false,
+        "cited_evidence_fraction": 0.0,
+        "exact_values_present": null
+      }
+    },
+    {
+      "id": "q33",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "retrieval": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "status": "returned",
+      "end_to_end_ms": 739.6923999986052,
+      "generation_ms": 692.782600002829,
+      "checks": {
+        "status": "insufficient_context",
+        "correct_abstention": true,
+        "citation_labels_valid": null,
+        "cited_evidence_fraction": null,
+        "exact_values_present": null
+      }
+    },
+    {
+      "id": "report-clay-summary",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "retrieval": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "status": "returned",
+      "end_to_end_ms": 2239.053500015594,
+      "generation_ms": 1676.4948000200093,
+      "checks": {
+        "deterministic_checks_passed": false
+      }
+    },
+    {
+      "id": "report-loam-clay-comparison",
+      "provider": "groq",
+      "model": "openai/gpt-oss-120b",
+      "retrieval": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "status": "failed",
+      "end_to_end_ms": 4596.332200022189,
+      "generation_ms": 3962.650000001304,
+      "error": "Groq rate limit reached. Wait before retrying.",
+      "checks": {}
+    },
+    {
+      "id": "q14",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "retrieval": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "status": "returned",
+      "end_to_end_ms": 2031.4715999798366,
+      "generation_ms": 1973.3993000118062,
+      "checks": {
+        "status": "answered",
+        "correct_abstention": null,
+        "citation_labels_valid": true,
+        "cited_evidence_fraction": 1.0,
+        "exact_values_present": true
+      }
+    },
+    {
+      "id": "q30",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "retrieval": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "status": "returned",
+      "end_to_end_ms": 581.0652999924123,
+      "generation_ms": 533.1887000065763,
+      "checks": {
+        "status": "insufficient_context",
+        "correct_abstention": null,
+        "citation_labels_valid": null,
+        "cited_evidence_fraction": 0.0,
+        "exact_values_present": null
+      }
+    },
+    {
+      "id": "q33",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "retrieval": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "status": "returned",
+      "end_to_end_ms": 778.8084999992884,
+      "generation_ms": 732.3208999878261,
+      "checks": {
+        "status": "answered",
+        "correct_abstention": false,
+        "citation_labels_valid": true,
+        "cited_evidence_fraction": null,
+        "exact_values_present": null
+      }
+    },
+    {
+      "id": "report-clay-summary",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "retrieval": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "status": "failed",
+      "end_to_end_ms": 1464.4506999899895,
+      "generation_ms": 910.915099986596,
+      "error": "Gemini is temporarily unavailable. Try again later.",
+      "checks": {}
+    },
+    {
+      "id": "report-loam-clay-comparison",
+      "provider": "gemini",
+      "model": "gemini-3.5-flash-lite",
+      "retrieval": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "status": "failed",
+      "end_to_end_ms": 2388.0116999840902,
+      "generation_ms": 1755.7537000102457,
+      "error": "Gemini is temporarily unavailable. Try again later.",
+      "checks": {}
+    }
+  ]
+}

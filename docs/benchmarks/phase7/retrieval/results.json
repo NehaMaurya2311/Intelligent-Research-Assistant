@@ -1,0 +1,743 @@
+{
+  "task": "retrieval",
+  "dataset": "Synthetic research fixture benchmark v1",
+  "dataset_sha256": "8eaa045253f816d83a1ca9830741f576c277b8ffad997bc2ed531d18fc95684b",
+  "fixture_ids": {
+    "loam": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+    "clay": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+    "sample": "e4458cd08f1a32113b1376fe7b8a6ec371bed9db1e6dfd85e665d5a46001d18c"
+  },
+  "question_count": 36,
+  "embedding_model": "sentence-transformers/all-MiniLM-L6-v2",
+  "embedding_revision": "c9745ed1d9f207416be6d2e6f8de32d1f16199bf",
+  "retrieval": [
+    {
+      "name": "baseline-semantic",
+      "strategy": "fixed",
+      "chunking": {
+        "chunk_size": 800,
+        "overlap": 100
+      },
+      "options": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.65625,
+          "recall": 0.5703125,
+          "mrr": 0.65625,
+          "hit_rate": 0.65625,
+          "all_evidence": 0.5
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.3958333333333333,
+          "recall": 0.9348958333333334,
+          "mrr": 0.8072916666666666,
+          "hit_rate": 1.0,
+          "all_evidence": 0.84375
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.275,
+          "recall": 1.0,
+          "mrr": 0.8072916666666666,
+          "hit_rate": 1.0,
+          "all_evidence": 1
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 42.0002,
+        "median_ms": 41.982
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "baseline-hybrid",
+      "strategy": "fixed",
+      "chunking": {
+        "chunk_size": 800,
+        "overlap": 100
+      },
+      "options": {
+        "mode": "hybrid",
+        "top_k": 5,
+        "candidate_k": 12,
+        "semantic_weight": 1,
+        "keyword_weight": 1,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.625,
+          "recall": 0.5338541666666666,
+          "mrr": 0.625,
+          "hit_rate": 0.625,
+          "all_evidence": 0.46875
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.38541666666666663,
+          "recall": 0.8984375,
+          "mrr": 0.78125,
+          "hit_rate": 0.9375,
+          "all_evidence": 0.84375
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.26875,
+          "recall": 0.984375,
+          "mrr": 0.796875,
+          "hit_rate": 1.0,
+          "all_evidence": 0.96875
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 59.7684,
+        "median_ms": 55.411
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "baseline-hybrid-rerank",
+      "strategy": "fixed",
+      "chunking": {
+        "chunk_size": 800,
+        "overlap": 100
+      },
+      "options": {
+        "mode": "hybrid-rerank",
+        "top_k": 5,
+        "candidate_k": 12,
+        "semantic_weight": 1,
+        "keyword_weight": 1,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.875,
+          "recall": 0.7265625,
+          "mrr": 0.875,
+          "hit_rate": 0.875,
+          "all_evidence": 0.625
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.4375,
+          "recall": 0.9869791666666666,
+          "mrr": 0.9375,
+          "hit_rate": 1.0,
+          "all_evidence": 0.9375
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.275,
+          "recall": 1.0,
+          "mrr": 0.9375,
+          "hit_rate": 1.0,
+          "all_evidence": 1
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 275.16297142857144,
+        "median_ms": 271.092
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "fixed-160-semantic",
+      "strategy": "fixed",
+      "chunking": {
+        "chunk_size": 160,
+        "overlap": 30
+      },
+      "options": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.4375,
+          "recall": 0.3645833333333333,
+          "mrr": 0.4375,
+          "hit_rate": 0.4375,
+          "all_evidence": 0.3125
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.25,
+          "recall": 0.6145833333333334,
+          "mrr": 0.5416666666666666,
+          "hit_rate": 0.6875,
+          "all_evidence": 0.5625
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.1625,
+          "recall": 0.6354166666666666,
+          "mrr": 0.5416666666666666,
+          "hit_rate": 0.6875,
+          "all_evidence": 0.59375
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 34.59322857142857,
+        "median_ms": 33.672
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "fixed-160-hybrid",
+      "strategy": "fixed",
+      "chunking": {
+        "chunk_size": 160,
+        "overlap": 30
+      },
+      "options": {
+        "mode": "hybrid",
+        "top_k": 5,
+        "candidate_k": 12,
+        "semantic_weight": 1,
+        "keyword_weight": 1,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.40625,
+          "recall": 0.359375,
+          "mrr": 0.40625,
+          "hit_rate": 0.40625,
+          "all_evidence": 0.3125
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.21875,
+          "recall": 0.4895833333333333,
+          "mrr": 0.4739583333333333,
+          "hit_rate": 0.5625,
+          "all_evidence": 0.4375
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.14375000000000002,
+          "recall": 0.5208333333333334,
+          "mrr": 0.48020833333333335,
+          "hit_rate": 0.59375,
+          "all_evidence": 0.46875
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 46.630657142857146,
+        "median_ms": 45.464
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "fixed-160-hybrid-rerank",
+      "strategy": "fixed",
+      "chunking": {
+        "chunk_size": 160,
+        "overlap": 30
+      },
+      "options": {
+        "mode": "hybrid-rerank",
+        "top_k": 5,
+        "candidate_k": 12,
+        "semantic_weight": 1,
+        "keyword_weight": 1,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.5625,
+          "recall": 0.5,
+          "mrr": 0.5625,
+          "hit_rate": 0.5625,
+          "all_evidence": 0.4375
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.28125,
+          "recall": 0.6458333333333334,
+          "mrr": 0.640625,
+          "hit_rate": 0.71875,
+          "all_evidence": 0.59375
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.19375,
+          "recall": 0.7291666666666666,
+          "mrr": 0.6546875,
+          "hit_rate": 0.78125,
+          "all_evidence": 0.6875
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 246.32982857142858,
+        "median_ms": 240.809
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "recursive-160-semantic",
+      "strategy": "recursive",
+      "chunking": {
+        "chunk_size": 160,
+        "overlap": 30
+      },
+      "options": {
+        "mode": "semantic",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 0,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.4375,
+          "recall": 0.390625,
+          "mrr": 0.4375,
+          "hit_rate": 0.4375,
+          "all_evidence": 0.34375
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.20833333333333331,
+          "recall": 0.546875,
+          "mrr": 0.4895833333333333,
+          "hit_rate": 0.5625,
+          "all_evidence": 0.53125
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.13125,
+          "recall": 0.5546875,
+          "mrr": 0.4973958333333333,
+          "hit_rate": 0.59375,
+          "all_evidence": 0.53125
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 42.8562,
+        "median_ms": 42.18
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "recursive-160-hybrid",
+      "strategy": "recursive",
+      "chunking": {
+        "chunk_size": 160,
+        "overlap": 30
+      },
+      "options": {
+        "mode": "hybrid",
+        "top_k": 5,
+        "candidate_k": 12,
+        "semantic_weight": 1,
+        "keyword_weight": 1,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.4375,
+          "recall": 0.3671875,
+          "mrr": 0.4375,
+          "hit_rate": 0.4375,
+          "all_evidence": 0.3125
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.21875,
+          "recall": 0.5182291666666666,
+          "mrr": 0.5052083333333334,
+          "hit_rate": 0.59375,
+          "all_evidence": 0.46875
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.15000000000000002,
+          "recall": 0.6119791666666666,
+          "mrr": 0.5239583333333333,
+          "hit_rate": 0.6875,
+          "all_evidence": 0.5625
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 46.7396,
+        "median_ms": 46.144
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "recursive-160-hybrid-rerank",
+      "strategy": "recursive",
+      "chunking": {
+        "chunk_size": 160,
+        "overlap": 30
+      },
+      "options": {
+        "mode": "hybrid-rerank",
+        "top_k": 5,
+        "candidate_k": 12,
+        "semantic_weight": 1,
+        "keyword_weight": 1,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.59375,
+          "recall": 0.5078125,
+          "mrr": 0.59375,
+          "hit_rate": 0.59375,
+          "all_evidence": 0.4375
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.28125,
+          "recall": 0.6901041666666666,
+          "mrr": 0.6666666666666666,
+          "hit_rate": 0.78125,
+          "all_evidence": 0.625
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.18125000000000002,
+          "recall": 0.7369791666666666,
+          "mrr": 0.6729166666666667,
+          "hit_rate": 0.8125,
+          "all_evidence": 0.6875
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 223.54245714285713,
+        "median_ms": 225.059
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "recursive-no-overlap",
+      "strategy": "recursive",
+      "chunking": {
+        "chunk_size": 160,
+        "overlap": 0
+      },
+      "options": {
+        "mode": "hybrid",
+        "top_k": 5,
+        "candidate_k": 12,
+        "semantic_weight": 1,
+        "keyword_weight": 1,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.4375,
+          "recall": 0.3671875,
+          "mrr": 0.4375,
+          "hit_rate": 0.4375,
+          "all_evidence": 0.3125
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.21875,
+          "recall": 0.5182291666666666,
+          "mrr": 0.5052083333333334,
+          "hit_rate": 0.59375,
+          "all_evidence": 0.46875
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.15000000000000002,
+          "recall": 0.6119791666666666,
+          "mrr": 0.5239583333333333,
+          "hit_rate": 0.6875,
+          "all_evidence": 0.5625
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 46.762342857142855,
+        "median_ms": 46.111
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "recursive-weight-2-to-1",
+      "strategy": "recursive",
+      "chunking": {
+        "chunk_size": 160,
+        "overlap": 30
+      },
+      "options": {
+        "mode": "hybrid",
+        "top_k": 5,
+        "candidate_k": 12,
+        "semantic_weight": 2,
+        "keyword_weight": 1,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.40625,
+          "recall": 0.359375,
+          "mrr": 0.40625,
+          "hit_rate": 0.40625,
+          "all_evidence": 0.3125
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.19791666666666666,
+          "recall": 0.4765625,
+          "mrr": 0.46875,
+          "hit_rate": 0.53125,
+          "all_evidence": 0.4375
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.15000000000000002,
+          "recall": 0.6119791666666666,
+          "mrr": 0.5046875,
+          "hit_rate": 0.6875,
+          "all_evidence": 0.5625
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 45.37554285714286,
+        "median_ms": 44.533
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "recursive-shallow-pool",
+      "strategy": "recursive",
+      "chunking": {
+        "chunk_size": 160,
+        "overlap": 30
+      },
+      "options": {
+        "mode": "hybrid-rerank",
+        "top_k": 5,
+        "candidate_k": 5,
+        "semantic_weight": 1,
+        "keyword_weight": 1,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.59375,
+          "recall": 0.5078125,
+          "mrr": 0.59375,
+          "hit_rate": 0.59375,
+          "all_evidence": 0.4375
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.23958333333333331,
+          "recall": 0.5807291666666666,
+          "mrr": 0.6197916666666666,
+          "hit_rate": 0.65625,
+          "all_evidence": 0.53125
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.15000000000000002,
+          "recall": 0.6119791666666666,
+          "mrr": 0.6276041666666666,
+          "hit_rate": 0.6875,
+          "all_evidence": 0.5625
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 140.89342857142856,
+        "median_ms": 141.308
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "recursive-short-filtered",
+      "strategy": "recursive",
+      "chunking": {
+        "chunk_size": 65,
+        "overlap": 10
+      },
+      "options": {
+        "mode": "hybrid",
+        "top_k": 5,
+        "candidate_k": 12,
+        "semantic_weight": 1,
+        "keyword_weight": 1,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": true
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.28125,
+          "recall": 0.24479166666666666,
+          "mrr": 0.28125,
+          "hit_rate": 0.28125,
+          "all_evidence": 0.21875
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.10416666666666666,
+          "recall": 0.2760416666666667,
+          "mrr": 0.2916666666666667,
+          "hit_rate": 0.3125,
+          "all_evidence": 0.25
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.07500000000000001,
+          "recall": 0.3229166666666667,
+          "mrr": 0.2994791666666667,
+          "hit_rate": 0.34375,
+          "all_evidence": 0.3125
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 57.902942857142854,
+        "median_ms": 51.543
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    },
+    {
+      "name": "recursive-short-unfiltered",
+      "strategy": "recursive",
+      "chunking": {
+        "chunk_size": 65,
+        "overlap": 10
+      },
+      "options": {
+        "mode": "hybrid",
+        "top_k": 5,
+        "candidate_k": 12,
+        "semantic_weight": 1,
+        "keyword_weight": 1,
+        "rerank_model": "cross-encoder/ms-marco-MiniLM-L6-v2",
+        "filter_page_labels": false
+      },
+      "aggregate": {
+        "1": {
+          "n": 32,
+          "precision": 0.28125,
+          "recall": 0.24479166666666666,
+          "mrr": 0.28125,
+          "hit_rate": 0.28125,
+          "all_evidence": 0.21875
+        },
+        "3": {
+          "n": 32,
+          "precision": 0.10416666666666666,
+          "recall": 0.2760416666666667,
+          "mrr": 0.2916666666666667,
+          "hit_rate": 0.3125,
+          "all_evidence": 0.25
+        },
+        "5": {
+          "n": 32,
+          "precision": 0.07500000000000001,
+          "recall": 0.3229166666666667,
+          "mrr": 0.2994791666666667,
+          "hit_rate": 0.34375,
+          "all_evidence": 0.3125
+        }
+      },
+      "cached_retrieval": {
+        "n": 35,
+        "mean_ms": 53.76657142857143,
+        "median_ms": 52.763
+      },
+      "unanswerable": {
+        "n": 4,
+        "returned_any": 4
+      }
+    }
+  ]
+}

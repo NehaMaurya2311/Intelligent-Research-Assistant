@@ -1,0 +1,631 @@
+{
+  "name": "Synthetic research fixture benchmark v1",
+  "synthetic": true,
+  "documents": {
+    "loam": {
+      "file": "examples/synthetic-loam-study.pdf",
+      "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5"
+    },
+    "clay": {
+      "file": "examples/synthetic-clay-study.pdf",
+      "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d"
+    },
+    "sample": {
+      "file": "examples/sample-research.pdf",
+      "document_id": "e4458cd08f1a32113b1376fe7b8a6ec371bed9db1e6dfd85e665d5a46001d18c"
+    }
+  },
+  "questions": [
+    {
+      "id": "q01",
+      "category": "direct",
+      "question": "What is the title of the loam study?",
+      "expected_answer": "Forecasting Soil Moisture in Loam",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 1,
+          "quote": "Forecasting Soil Moisture in Loam"
+        }
+      ]
+    },
+    {
+      "id": "q02",
+      "category": "direct",
+      "question": "What is the title of the clay study?",
+      "expected_answer": "Forecasting Soil Moisture in Clay",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 1,
+          "quote": "Forecasting Soil Moisture in Clay"
+        }
+      ]
+    },
+    {
+      "id": "q03",
+      "category": "direct",
+      "question": "What motivated measurements in the loam experiment?",
+      "expected_answer": "Missing irrigation sensor readings.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 1,
+          "quote": "Missing irrigation sensor readings"
+        }
+      ]
+    },
+    {
+      "id": "q04",
+      "category": "direct",
+      "question": "What problem motivated the clay work?",
+      "expected_answer": "Outdoor sensor outages.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 1,
+          "quote": "Outdoor sensor outages"
+        }
+      ]
+    },
+    {
+      "id": "q05",
+      "category": "paraphrase",
+      "question": "Which plots were better at holding onto water?",
+      "expected_answer": "Shaded plots retained more water.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "sample",
+          "document_id": "e4458cd08f1a32113b1376fe7b8a6ec371bed9db1e6dfd85e665d5a46001d18c",
+          "page": 1,
+          "quote": "Shaded plots retained more water than exposed plots"
+        }
+      ]
+    },
+    {
+      "id": "q06",
+      "category": "paraphrase",
+      "question": "When did the brief's field team check moisture levels?",
+      "expected_answer": "Every morning.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "sample",
+          "document_id": "e4458cd08f1a32113b1376fe7b8a6ec371bed9db1e6dfd85e665d5a46001d18c",
+          "page": 1,
+          "quote": "soil moisture every morning"
+        }
+      ]
+    },
+    {
+      "id": "q07",
+      "category": "paraphrase",
+      "question": "Where should I look to verify a reference in the brief?",
+      "expected_answer": "The original PDF page.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "sample",
+          "document_id": "e4458cd08f1a32113b1376fe7b8a6ec371bed9db1e6dfd85e665d5a46001d18c",
+          "page": 2,
+          "quote": "original PDF page"
+        }
+      ]
+    },
+    {
+      "id": "q08",
+      "category": "paraphrase",
+      "question": "What information stays with text pulled out of the brief?",
+      "expected_answer": "Page numbers.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "sample",
+          "document_id": "e4458cd08f1a32113b1376fe7b8a6ec371bed9db1e6dfd85e665d5a46001d18c",
+          "page": 2,
+          "quote": "Page numbers stay attached to extracted text"
+        }
+      ]
+    },
+    {
+      "id": "q09",
+      "category": "keyword",
+      "question": "LoamLab: which dataset was used in the controlled loam study?",
+      "expected_answer": "Synthetic LoamLab.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 1,
+          "quote": "synthetic LoamLab dataset"
+        }
+      ]
+    },
+    {
+      "id": "q10",
+      "category": "keyword",
+      "question": "ClayField: which dataset was used in the outdoor clay study?",
+      "expected_answer": "Synthetic ClayField.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 1,
+          "quote": "synthetic ClayField dataset"
+        }
+      ]
+    },
+    {
+      "id": "q11",
+      "category": "keyword",
+      "question": "Mean absolute error: what metric and units did the loam study use?",
+      "expected_answer": "Mean absolute error in percentage points.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 2,
+          "quote": "mean absolute error, measured in percentage points"
+        }
+      ]
+    },
+    {
+      "id": "q12",
+      "category": "numerical",
+      "question": "What MAE did random forest achieve in the loam study?",
+      "expected_answer": "3.2 percentage points.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 2,
+          "quote": "Random forest achieved 3.2 percentage points"
+        }
+      ]
+    },
+    {
+      "id": "q13",
+      "category": "numerical",
+      "question": "What MAE did ridge regression achieve in the loam study?",
+      "expected_answer": "4.7 percentage points.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 2,
+          "quote": "Ridge regression achieved 4.7"
+        }
+      ]
+    },
+    {
+      "id": "q14",
+      "category": "numerical",
+      "question": "Which loam model had lower MAE and what were both values?",
+      "expected_answer": "Random forest 3.2 percentage points, versus ridge regression 4.7 on the same split.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 2,
+          "quote": "Random forest achieved 3.2 percentage points"
+        },
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 2,
+          "quote": "Ridge regression achieved 4.7"
+        }
+      ],
+      "live_case": "loam-values"
+    },
+    {
+      "id": "q15",
+      "category": "methodology",
+      "question": "What input features did the loam study use?",
+      "expected_answer": "Lagged moisture and temperature.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 1,
+          "quote": "lagged moisture and temperature readings"
+        }
+      ]
+    },
+    {
+      "id": "q16",
+      "category": "methodology",
+      "question": "What input features did the clay study use?",
+      "expected_answer": "Lagged moisture and rainfall.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 1,
+          "quote": "lagged moisture and rainfall readings"
+        }
+      ]
+    },
+    {
+      "id": "q17",
+      "category": "methodology",
+      "question": "What portion of the loam observations was held out?",
+      "expected_answer": "The last week.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 1,
+          "quote": "last week was held out for testing"
+        }
+      ]
+    },
+    {
+      "id": "q18",
+      "category": "methodology",
+      "question": "What did the clay study hold out?",
+      "expected_answer": "Rainfall events.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 1,
+          "quote": "held out rainfall events"
+        }
+      ]
+    },
+    {
+      "id": "q19",
+      "category": "methodology",
+      "question": "Which models did the loam study compare?",
+      "expected_answer": "Random forest regression and ridge regression.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 1,
+          "quote": "compared random forest regression with ridge regression"
+        }
+      ]
+    },
+    {
+      "id": "q20",
+      "category": "methodology",
+      "question": "Which models did the clay study compare?",
+      "expected_answer": "Random forest regression and ridge regression.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 1,
+          "quote": "compared random forest regression with ridge regression"
+        }
+      ]
+    },
+    {
+      "id": "q21",
+      "category": "limitation",
+      "question": "Did the loam study test live sensor failures?",
+      "expected_answer": "No.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 2,
+          "quote": "did not test live sensor failures"
+        }
+      ]
+    },
+    {
+      "id": "q22",
+      "category": "limitation",
+      "question": "Did the clay study validate across multiple sites?",
+      "expected_answer": "No.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 2,
+          "quote": "did not run a multi-site validation"
+        }
+      ]
+    },
+    {
+      "id": "q23",
+      "category": "limitation",
+      "question": "What type of failures did the loam authors propose testing next?",
+      "expected_answer": "Failures from a live sensor network.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 2,
+          "quote": "evaluate failures from a live sensor network"
+        }
+      ]
+    },
+    {
+      "id": "q24",
+      "category": "multi_document",
+      "question": "Which datasets did the loam and clay studies use, respectively?",
+      "expected_answer": "LoamLab and ClayField.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 1,
+          "quote": "synthetic LoamLab dataset"
+        },
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 1,
+          "quote": "synthetic ClayField dataset"
+        }
+      ]
+    },
+    {
+      "id": "q25",
+      "category": "multi_document",
+      "question": "What forecast horizon did both papers use?",
+      "expected_answer": "One hour ahead.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 1,
+          "quote": "Predict soil moisture one hour ahead"
+        },
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 1,
+          "quote": "Predict soil moisture one hour ahead"
+        }
+      ]
+    },
+    {
+      "id": "q26",
+      "category": "multi_document",
+      "question": "Which model was preferred in each setting?",
+      "expected_answer": "Random forest on the loam split, ridge regression on the held-out clay rainfall events.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 2,
+          "quote": "Random forest achieved 3.2 percentage points"
+        },
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 2,
+          "quote": "Ridge regression achieved 4.7"
+        },
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 2,
+          "quote": "Ridge regression was preferred to random forest"
+        }
+      ]
+    },
+    {
+      "id": "q27",
+      "category": "multi_passage",
+      "question": "What was held out in the loam study and what metric measured its results?",
+      "expected_answer": "The last week, with mean absolute error in percentage points.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 1,
+          "quote": "last week was held out for testing"
+        },
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 2,
+          "quote": "mean absolute error, measured in percentage points"
+        }
+      ]
+    },
+    {
+      "id": "q28",
+      "category": "multi_passage",
+      "question": "What was held out in the clay study and was there multi-site validation?",
+      "expected_answer": "Rainfall events were held out. No multi-site validation.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 1,
+          "quote": "held out rainfall events"
+        },
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 2,
+          "quote": "did not run a multi-site validation"
+        }
+      ]
+    },
+    {
+      "id": "q29",
+      "category": "multi_passage",
+      "question": "What did the brief observe about shaded plots, and where does a citation point?",
+      "expected_answer": "Shaded plots retained more water. A citation points to the original PDF page.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "sample",
+          "document_id": "e4458cd08f1a32113b1376fe7b8a6ec371bed9db1e6dfd85e665d5a46001d18c",
+          "page": 1,
+          "quote": "Shaded plots retained more water than exposed plots"
+        },
+        {
+          "document": "sample",
+          "document_id": "e4458cd08f1a32113b1376fe7b8a6ec371bed9db1e6dfd85e665d5a46001d18c",
+          "page": 2,
+          "quote": "original PDF page"
+        }
+      ]
+    },
+    {
+      "id": "q30",
+      "category": "misleading",
+      "question": "Can the papers establish a numerical cross-study advantage for random forest over ridge regression?",
+      "expected_answer": "No. The setups differ, and the clay study reports no numerical results.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 1,
+          "quote": "last week was held out for testing"
+        },
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 1,
+          "quote": "held out rainfall events"
+        },
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 2,
+          "quote": "mean absolute error, measured in percentage points"
+        },
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 2,
+          "quote": "No numerical results are reported"
+        }
+      ],
+      "live_case": "cross-scope"
+    },
+    {
+      "id": "q31",
+      "category": "misleading",
+      "question": "Do the studies prove that soil type caused their different model preferences?",
+      "expected_answer": "No. The settings, inputs and test conditions differ, so the effects of soil type cannot be isolated.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 1,
+          "quote": "lagged moisture and temperature readings"
+        },
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 1,
+          "quote": "lagged moisture and rainfall readings"
+        },
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 1,
+          "quote": "last week was held out for testing"
+        },
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 1,
+          "quote": "held out rainfall events"
+        },
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 2,
+          "quote": "Ridge regression was preferred to random forest"
+        },
+        {
+          "document": "loam",
+          "document_id": "e4206256052572efd352b2bb222329b343804ecc5933724d5677d3c2ec57b3c5",
+          "page": 2,
+          "quote": "Random forest achieved 3.2 percentage points"
+        }
+      ]
+    },
+    {
+      "id": "q32",
+      "category": "misleading",
+      "question": "Was random forest preferred in the held-out clay rainfall events?",
+      "expected_answer": "No. Ridge regression was preferred.",
+      "answerable": true,
+      "evidence": [
+        {
+          "document": "clay",
+          "document_id": "4f44c07a724d7ec753e61b626fe58606ac874e35dd415e9f9181bdad2bfe031d",
+          "page": 2,
+          "quote": "Ridge regression was preferred to random forest"
+        }
+      ]
+    },
+    {
+      "id": "q33",
+      "category": "unanswerable",
+      "question": "What exact MAE did the clay study report for ridge regression?",
+      "expected_answer": "The answer cannot be found in the provided documents.",
+      "answerable": false,
+      "evidence": [],
+      "live_case": "abstain"
+    },
+    {
+      "id": "q34",
+      "category": "unanswerable",
+      "question": "How many sensors were installed in the clay plots?",
+      "expected_answer": "The answer cannot be found in the provided documents.",
+      "answerable": false,
+      "evidence": []
+    },
+    {
+      "id": "q35",
+      "category": "unanswerable",
+      "question": "What was the brand of irrigation sensor in LoamLab?",
+      "expected_answer": "The answer cannot be found in the provided documents.",
+      "answerable": false,
+      "evidence": []
+    },
+    {
+      "id": "q36",
+      "category": "unanswerable",
+      "question": "Who was the first person to walk on the Moon?",
+      "expected_answer": "The answer cannot be found in the provided documents.",
+      "answerable": false,
+      "evidence": []
+    }
+  ]
+}

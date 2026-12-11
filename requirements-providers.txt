@@ -1,0 +1,5 @@
+# Optional LangChain adapters. Install this file or just the selected provider.
+langchain-google-genai==4.5.4
+langchain-openai==1.8.7
+langchain-anthropic==1.9.0
+langchain-ollama==1.2.0

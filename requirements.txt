@@ -1,0 +1,31 @@
+# Phase 2 PDF extraction
+PyMuPDF==1.28.2
+
+# Phase 3 LangChain semantic retrieval
+langchain-core==1.9.1
+langchain-text-splitters==1.2.0
+langchain-huggingface==1.3.0
+langchain-chroma==1.2.0
+sentence-transformers==6.3.0
+
+# Phase 4 grounded answers
+langchain-groq==1.2.1
+groq==1.7.0
+python-dotenv==1.2.4
+
+# Phase 5 keyword search and cross-encoder integration
+langchain-community==0.4.2
+rank-bm25==0.2.2
+
+# Phase 6 paper report schemas (already used by LangChain)
+pydantic==2.14.4
+
+# Phase 8 local API and TestClient
+fastapi==0.165.2
+uvicorn==0.55.0
+python-multipart==0.0.34
+httpx==0.29.0
+
+# Phase 9 local workspace and benchmark charts
+streamlit==1.68.0
+plotly==7.2.0

@@ -1,0 +1,42 @@
+# Local Python environment and generated files
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Local configuration and secrets
+.env
+.env.*
+!.env.example
+.streamlit/secrets.toml
+*.pem
+*.key
+*.pfx
+*.p12
+
+# Uploaded papers and generated search indexes
+/data/
+.cache/
+chroma/
+huggingface/
+*.sqlite*
+*.db
+*.log
+*.tmp
+*.[pP][dD][fF]
+!/examples/sample-research.pdf
+!/examples/synthetic-clay-study.pdf
+!/examples/synthetic-loam-study.pdf
+
+# Local editor and OS files
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
